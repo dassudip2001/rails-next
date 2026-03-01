@@ -1,6 +1,7 @@
 module Api
   module V1
     class ChallengesController < ApplicationController
+      before_action :authenticate_user!, except: [:index, :show]
       before_action :set_challenge, only: %i[ show update destroy ]
 
       # GET    /api/v1/challenges
