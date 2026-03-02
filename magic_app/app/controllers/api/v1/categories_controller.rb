@@ -1,6 +1,8 @@
 module Api
     module V1
         class CategoriesController < ApplicationController
+
+            before_action :set_category, only: [:show, :update, :destroy]
             # /api/v1/categories
             def index
                 @categories = Category.all
@@ -14,7 +16,11 @@ module Api
 
             #/api/v1/categories/:id
             def show
-
+                if @category
+                    render json: @category
+                else
+                    render json: { error: "Category not found" }, status: :not_found
+                end
             end
 
             #/api/v1/categories/:id
@@ -24,6 +30,13 @@ module Api
             #/api/v1/categories/:id
             def destroy
 
+            end
+
+
+            private
+
+            def set_category
+                @category = Category.find(params[:id])
             end
 
         end
