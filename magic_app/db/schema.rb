@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_27_035946) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_01_053320) do
+  create_table "categories", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_categories_on_user_id"
+  end
+
   create_table "challenges", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description", null: false
@@ -33,4 +42,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_27_035946) do
     t.index ["jti"], name: "index_users_on_jti", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "categories", "users"
 end
